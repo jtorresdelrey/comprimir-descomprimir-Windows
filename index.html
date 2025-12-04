@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de compresión ZIP en Windows</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .file {
+            transition: all 0.5s ease-in-out;
+        }
+        .archive-box {
+            transition: all 0.5s ease-in-out;
+            border: 2px dashed #9ca3af;
+        }
+        .compressed .file {
+            transform: scale(0.1);
+            opacity: 0;
+            position: absolute;
+        }
+        .compressed .archive-box {
+            background-color: #0ea5e9; /* Sky-500 for Windows feel */
+            border-color: #0284c7;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-4xl">
+        <header class="text-center mb-10">
+            <!-- Windows Logo styled icon -->
+            <div class="flex justify-center mb-4 text-[#0078D4]">
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="currentColor"><path d="M0 3.449L9.75 2.1v9.451H0zm10.949-1.323L24 0v11.523h-13.051zm-10.949 9.958H9.75v9.451L0 20.551zm10.949 0H24v11.523l-13.051-2.103z"/></svg>
+            </div>
+            <h1 class="text-3xl md:text-5xl font-bold text-gray-900">Compresión ZIP en Windows</h1>
+            <p class="mt-3 text-lg text-gray-600">Aprende a usar las herramientas que ya vienen en tu PC (Windows 10 y 11)</p>
+        </header>
+
+        <!-- Sección 1: Principios básicos (Idéntica lógica) -->
+        <section class="mb-12 bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+            <h2 class="text-2xl font-bold mb-4 text-[#0078D4] flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                ¿Qué es una carpeta comprimida (ZIP)?
+            </h2>
+            <p class="mb-4">
+                Windows trata los archivos comprimidos como carpetas especiales que ocupan menos espacio. Piensa en ellas como una maleta cerrada con llave: dentro está tu ropa apretada, pero para usarla cómodamente, primero tienes que sacarla.
+            </p>
+            
+            <!-- NOTA IMPORTANTE: Copias -->
+            <div class="mb-6 bg-blue-50 border-l-4 border-[#0078D4] p-4 rounded-r-lg">
+                <div class="flex">
+                    <div class="flex-shrink-0">
+                        <svg class="h-5 w-5 text-[#0078D4]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                    <div class="ml-3">
+                        <p class="text-sm text-blue-900">
+                            <strong>Recuerda: Son copias.</strong> Al comprimir, Windows crea una <strong class="font-semibold">copia</strong> nueva dentro del ZIP. Tus archivos originales siguen en su sitio. Puedes usar el ZIP como una copia de seguridad "limpia" antes de modificar los archivos que extraigas.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="text-xl font-bold mb-4">Demostración interactiva</h3>
+            <div class="bg-gray-100 p-6 rounded-lg border border-gray-200">
+                <div id="demo-container" class="relative w-full h-48 flex items-center justify-center gap-2 flex-wrap p-2 compressed">
+                    <!-- Icono de carpeta con cremallera (representación visual) -->
+                    <div class="archive-box absolute w-24 h-24 bg-white rounded-lg flex items-center justify-center shadow-sm">
+                        <div class="text-[#0078D4] flex flex-col items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8l6 6v12z"></path><path d="M14 2v6h6"></path><path d="M10 20v-8"></path><line x1="14" y1="16" x2="6" y2="16"></line></svg>
+                            <span class="text-xs font-bold mt-1">.ZIP</span>
+                        </div>
+                    </div>
+                    <!-- Archivos individuales -->
+                    <div class="file w-12 h-16 bg-white border border-gray-300 rounded shadow-sm flex items-center justify-center text-xs text-gray-500">Doc</div>
+                    <div class="file w-12 h-16 bg-white border border-gray-300 rounded shadow-sm flex items-center justify-center text-xs text-gray-500">Img</div>
+                    <div class="file w-12 h-16 bg-white border border-gray-300 rounded shadow-sm flex items-center justify-center text-xs text-gray-500">PDF</div>
+                </div>
+                <div class="flex justify-center gap-4 mt-6">
+                    <button id="compress-btn" class="bg-[#0078D4] text-white font-bold py-2 px-6 rounded hover:bg-[#006cbd] transition-colors focus:ring-2 focus:ring-offset-2 focus:ring-[#0078D4]">
+                        Comprimir
+                    </button>
+                    <button id="decompress-btn" class="bg-white text-gray-700 border border-gray-300 font-bold py-2 px-6 rounded hover:bg-gray-50 transition-colors focus:ring-2 focus:ring-offset-2 focus:ring-gray-400">
+                        Descomprimir
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 2: Guía Práctica Windows -->
+        <section class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+            <h2 class="text-2xl font-bold mb-4 text-[#0078D4] flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+                Instrucciones paso a paso
+            </h2>
+            <p class="mb-6 text-gray-600">
+                Windows ya incluye todo lo necesario. No necesitas instalar nada extra.
+            </p>
+
+            <p class="text-base text-center text-gray-700 font-medium mb-4">Haz clic en cada pestaña para ver los pasos:</p>
+
+            <!-- Tabs -->
+            <div class="mb-6">
+                <div class="border-b border-gray-200">
+                    <nav class="-mb-px flex space-x-8" aria-label="Tabs" role="tablist">
+                         <button class="tab-btn w-1/2 md:w-auto text-center py-4 px-1 border-b-2 font-medium text-sm focus:outline-none focus:ring-2 focus:ring-[#0078D4] rounded-t-sm" role="tab" aria-controls="decompress-content" data-tab="decompress">
+                            Extraer (Descomprimir)
+                        </button>
+                        <button class="tab-btn w-1/2 md:w-auto text-center py-4 px-1 border-b-2 font-medium text-sm focus:outline-none focus:ring-2 focus:ring-[#0078D4] rounded-t-sm" role="tab" aria-controls="compress-content" data-tab="compress">
+                            Crear ZIP (Comprimir)
+                        </button>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- Contenido: Descomprimir -->
+            <div id="decompress-content" class="tab-content" role="tabpanel">
+                <h3 class="text-xl font-bold mb-4 text-gray-800">Cómo sacar los archivos (Extraer todo)</h3>
+                <div class="space-y-6">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 w-8 h-8 bg-[#0078D4] text-white rounded-full flex items-center justify-center font-bold">1</div>
+                        <div class="ml-4">
+                            <p class="font-semibold text-lg">Haz clic derecho</p>
+                            <p class="text-gray-600">Localiza la carpeta con cremallera (ZIP) y pulsa sobre ella con el botón derecho del ratón.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 w-8 h-8 bg-[#0078D4] text-white rounded-full flex items-center justify-center font-bold">2</div>
+                        <div class="ml-4">
+                            <p class="font-semibold text-lg">Elige "Extraer todo..."</p>
+                            <p class="text-gray-600">Verás esta opción en el menú. En Windows 11 suele estar arriba o en la lista principal.</p>
+                            <div class="mt-2 p-3 bg-gray-100 rounded border border-gray-200 inline-block text-sm font-mono text-gray-700">
+                                📂 Extraer todo...
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 w-8 h-8 bg-[#0078D4] text-white rounded-full flex items-center justify-center font-bold">3</div>
+                        <div class="ml-4">
+                            <p class="font-semibold text-lg">Pulsa "Extraer"</p>
+                            <p class="text-gray-600">Aparecerá una ventana preguntando dónde guardarlos. Simplemente pulsa el botón <strong>Extraer</strong>.</p>
+                            <p class="text-sm text-gray-500 mt-1">Consejo: Deja marcada la casilla "Mostrar los archivos extraídos al completar" para que la carpeta se abra sola.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NOTA CRÍTICA DE USO -->
+                <div class="mt-8 bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-lg">
+                    <div class="flex">
+                        <div class="flex-shrink-0">
+                            <svg class="h-5 w-5 text-amber-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 3.001-1.742 3.001H4.42c-1.53 0-2.493-1.667-1.743-3.001l5.58-9.92zM10 13a1 1 0 110-2 1 1 0 010 2zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                        <div class="ml-3">
+                            <h3 class="text-sm font-bold text-amber-800 uppercase tracking-wide">¡Importante!</h3>
+                            <p class="mt-1 text-sm text-amber-900">
+                                <strong>No abras y edites</strong> los archivos haciendo doble clic directamente en el ZIP. Si guardas cambios, podrían perderse. <br>
+                                Primero usa <strong>"Extraer todo"</strong> y luego trabaja siempre sobre la carpeta normal que se ha creado (la que ya no tiene cremallera).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contenido: Comprimir -->
+            <div id="compress-content" class="tab-content" role="tabpanel">
+                <h3 class="text-xl font-bold mb-4 text-gray-800">Cómo crear un archivo ZIP</h3>
+                <div class="space-y-6">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 w-8 h-8 bg-green-600 text-white rounded-full flex items-center justify-center font-bold">1</div>
+                        <div class="ml-4">
+                            <p class="font-semibold text-lg">Selecciona los archivos</p>
+                            <p class="text-gray-600">Sombrea con el ratón los archivos o carpetas que quieras meter en el paquete.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 w-8 h-8 bg-green-600 text-white rounded-full flex items-center justify-center font-bold">2</div>
+                        <div class="ml-4">
+                            <p class="font-semibold text-lg">Haz clic derecho</p>
+                            <p class="text-gray-600">Pulsa con el botón derecho sobre uno de los archivos seleccionados.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 w-8 h-8 bg-green-600 text-white rounded-full flex items-center justify-center font-bold">3</div>
+                        <div class="ml-4">
+                            <p class="font-semibold text-lg">Elige la opción de comprimir</p>
+                            <div class="grid md:grid-cols-2 gap-4 mt-2">
+                                <div class="bg-gray-50 p-3 rounded border border-gray-200">
+                                    <span class="block text-xs font-bold text-gray-500 uppercase mb-1">En Windows 11</span>
+                                    <p class="text-sm">Busca y pulsa directamente:</p>
+                                    <div class="mt-1 font-medium text-gray-800">Comprimir en archivo ZIP</div>
+                                </div>
+                                <div class="bg-gray-50 p-3 rounded border border-gray-200">
+                                    <span class="block text-xs font-bold text-gray-500 uppercase mb-1">En Windows 10 (o menú clásico)</span>
+                                    <p class="text-sm">Pon el ratón sobre "Enviar a" y elige:</p>
+                                    <div class="mt-1 font-medium text-gray-800">Carpeta comprimida (en zip)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 w-8 h-8 bg-green-600 text-white rounded-full flex items-center justify-center font-bold">4</div>
+                        <div class="ml-4">
+                            <p class="font-semibold text-lg">Ponle nombre</p>
+                            <p class="text-gray-600">Se creará un nuevo archivo con cremallera al instante. Puedes escribir un nombre nuevo y pulsar Enter.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="mt-12 pt-6 border-t border-gray-200 text-center">
+            <p class="text-sm text-gray-500">Jesús Torres del Rey</p>
+        </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const demoContainer = document.getElementById('demo-container');
+            const compressBtn = document.getElementById('compress-btn');
+            const decompressBtn = document.getElementById('decompress-btn');
+
+            // Set initial state
+            setTimeout(() => {
+                demoContainer.classList.remove('compressed');
+            }, 100);
+
+            compressBtn.addEventListener('click', () => {
+                demoContainer.classList.add('compressed');
+            });
+
+            decompressBtn.addEventListener('click', () => {
+                demoContainer.classList.remove('compressed');
+            });
+            
+            // Tabs logic
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            // Define Tailwind classes for active and inactive states (Windows Blue style)
+            const activeClasses = 'border-[#0078D4] text-[#0078D4] bg-blue-50'.split(' ');
+            const inactiveClasses = 'border-transparent text-gray-500 hover:text-gray-700 hover:bg-gray-100'.split(' ');
+
+            function updateTabs(selectedButton) {
+                const tabId = selectedButton.dataset.tab;
+
+                // Update button styles and ARIA attributes
+                tabButtons.forEach(button => {
+                    button.classList.remove(...activeClasses);
+                    button.classList.add(...inactiveClasses);
+                    button.setAttribute('aria-selected', 'false');
+                });
+
+                selectedButton.classList.remove(...inactiveClasses);
+                selectedButton.classList.add(...activeClasses);
+                selectedButton.setAttribute('aria-selected', 'true');
+
+                // Update content visibility
+                tabContents.forEach(content => {
+                    content.classList.remove('active');
+                    if (content.id === `${tabId}-content`) {
+                        content.classList.add('active');
+                    }
+                });
+            }
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    updateTabs(e.currentTarget);
+                });
+            });
+
+            // Set the initial active tab on page load
+            updateTabs(document.querySelector('.tab-btn[data-tab="decompress"]'));
+        });
+    </script>
+</body>
+</html>
